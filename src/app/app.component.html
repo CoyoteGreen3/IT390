@@ -1,0 +1,52 @@
+<div class="page">
+  <header class="hero">
+    <p class="eyebrow">Angular Master-Detail Interface</p>
+    <h1>{{ appTitle }}</h1>
+    <p class="summary">
+      Select a song from the journal list to view its artist, album, mood, rating, and personal notes.
+    </p>
+  </header>
+
+  <main class="layout">
+    <section class="master card">
+      <h2>Journal Entries</h2>
+      <button
+        class="entry-button"
+        *ngFor="let entry of entries"
+        type="button"
+        (click)="selectEntry(entry)"
+        [class.active]="entry === selectedEntry">
+        <span class="song-title">{{ entry.title }}</span>
+        <span class="song-artist">{{ entry.artist }} • {{ entry.mood }}</span>
+      </button>
+    </section>
+
+    <section class="detail card" *ngIf="selectedEntry">
+      <p class="eyebrow">Selected Entry</p>
+      <h2>{{ selectedEntry.title }}</h2>
+      <p class="artist">{{ selectedEntry.artist }}</p>
+
+      <div class="detail-grid">
+        <div>
+          <span>Album</span>
+          <strong>{{ selectedEntry.album }}</strong>
+        </div>
+        <div>
+          <span>Mood</span>
+          <strong>{{ selectedEntry.mood }}</strong>
+        </div>
+        <div>
+          <span>Rating</span>
+          <strong>{{ selectedEntry.rating }}/5</strong>
+        </div>
+        <div>
+          <span>Date Added</span>
+          <strong>{{ selectedEntry.date }}</strong>
+        </div>
+      </div>
+
+      <h3>Journal Notes</h3>
+      <p class="notes">{{ selectedEntry.notes }}</p>
+    </section>
+  </main>
+</div>
